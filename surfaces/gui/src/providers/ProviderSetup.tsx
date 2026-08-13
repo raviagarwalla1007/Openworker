@@ -136,7 +136,9 @@ export function useProviderSetup(opts?: { onSaved?: () => void }): ProviderSetup
     setFields(next);
     setDirty(!!draft && Object.values(draft).some(Boolean));
     setVerify({ state: "idle" });
-    setShowEndpoint(false);
+    // Collapsed by default, but a stored endpoint opens the row: a configured gateway is
+    // the one thing about a provider a collapsed disclosure would actively misrepresent.
+    setShowEndpoint(!!next.base_url);
   };
 
   const backToGallery = () => {
